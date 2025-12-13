@@ -148,7 +148,6 @@ export default function Hero() {
           >
             <GlitchText
               color="#ffffff"
-              glitchIntensity={0.025}
               className="bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent"
               onHover={(hovered) => {
                 // Could trigger additional effects here
@@ -160,9 +159,7 @@ export default function Hero() {
             <br />
             <GlitchText
               color="#ffffff"
-              glitchIntensity={0.035}
               className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent"
-              scrambleOnHover={true}
             >
               Experiences
             </GlitchText>
