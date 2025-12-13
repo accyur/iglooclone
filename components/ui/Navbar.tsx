@@ -24,7 +24,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const navbarRef = useRef<HTMLElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
-  const shouldReduceMotion = useReducedMotion();
+  // const shouldReduceMotion = useReducedMotion(); // Reserved for future use
 
   // Initialize smooth scroll
   useEffect(() => {
@@ -80,10 +80,10 @@ export default function Navbar() {
     setIsOpen(false);
   };
 
-  const handleNavHover = () => {
-    // This would be handled by the particle field in SceneRoot
-    // For now, just add a visual feedback effect
-  };
+  // const handleNavHover = () => {
+  //   // This would be handled by the particle field in SceneRoot
+  //   // For now, just add a visual feedback effect
+  // }; // Reserved for future use
 
   return (
     <>

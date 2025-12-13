@@ -7,22 +7,22 @@ type GlitchTextProps = {
   children: string;
   className?: string;
   color?: string;
-  glitchIntensity?: number;
+  // glitchIntensity?: number; // Reserved for future use
   fontSize?: string;
   fontWeight?: string;
   onHover?: (isHovered: boolean) => void;
-  scrambleOnHover?: boolean;
+  // scrambleOnHover?: boolean; // Reserved for future use
 };
 
 export default function GlitchText({
   children,
   className = "",
   color = "#ffffff",
-  glitchIntensity = 0.035,
+  // glitchIntensity = 0.035, // Reserved for future use
   fontSize = "text-6xl",
   fontWeight = "bold",
   onHover,
-  scrambleOnHover = true,
+  // scrambleOnHover = true, // Reserved for future use
 }: GlitchTextProps) {
   const [isHovered, setIsHovered] = useState(false);
   const shouldReduceMotion = useReducedMotion();
