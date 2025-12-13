@@ -26,7 +26,7 @@ export type ParticleFieldConfig = {
 };
 
 export type ParticleFieldAPI = {
-  setHoverTarget: (target: THREE.Vector3 | null) => void;
+  setHoverTarget: (target: { x: number; y: number; z: number } | null) => void;
 };
 
 type Rng = () => number;
@@ -60,7 +60,7 @@ export function useParticleField(config: ParticleFieldConfig) {
 
   const pointsRef = useRef<THREE.Points | null>(null);
 
-  const hoverTargetRef = useRef<THREE.Vector3 | null>(null);
+  const hoverTargetRef = useRef<{ x: number; y: number; z: number } | null>(null);
   const api = useMemo<ParticleFieldAPI>(() => {
     return {
       setHoverTarget: (target) => {
@@ -157,9 +157,30 @@ export function useParticleField(config: ParticleFieldConfig) {
       positions[i3 + 2] += vz * drift;
 
       if (target) {
-        const dx = target.x - positions[i3 + 0];
-        const dy = target.y - positions[i3 + 1];
-        const dz = target.z - positions[i3 + 2];
+        // Convert normalized device coordinates back to 3D space based on bounds type
+        let targetX = 0;
+        let targetY = 0;
+        let targetZ = 0;
+
+        if (config.bounds.type === "box") {
+          const [sx, sy, sz] = config.bounds.size;
+          targetX = ((target.x + 1) / 2) * sx - sx / 2;
+          targetY = ((target.y + 1) / 2) * sy - sy / 2;
+          targetZ = ((target.z || 0) / 2) * sz;
+        } else if (config.bounds.type === "sphere") {
+          // For sphere bounds, convert to spherical coordinates
+          const radius = config.bounds.radius;
+          const theta = (target.x + 1) * Math.PI; // 0 to 2π
+          const phi = (target.y + 1) * Math.PI / 2; // 0 to π/2
+          
+          targetX = radius * Math.sin(phi) * Math.cos(theta);
+          targetY = radius * Math.cos(phi);
+          targetZ = radius * Math.sin(phi) * Math.sin(theta);
+        }
+
+        const dx = targetX - positions[i3 + 0];
+        const dy = targetY - positions[i3 + 1];
+        const dz = targetZ - positions[i3 + 2];
 
         const d2 = dx * dx + dy * dy + dz * dz;
         if (d2 < 9) {
