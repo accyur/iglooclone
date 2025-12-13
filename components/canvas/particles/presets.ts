@@ -10,6 +10,15 @@ export const particleFieldPresets = {
     drift: 0.06,
     hoverAttraction: 0.4,
   },
+  navbar: {
+    desktopCount: 800,
+    mobileCount: 350,
+    bounds: { type: "box", size: [3, 1.5, 1] },
+    size: 0.025,
+    opacity: 0.7,
+    drift: 0.05,
+    hoverAttraction: 0.6,
+  },
   navHover: {
     desktopCount: 900,
     mobileCount: 420,

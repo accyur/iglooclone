@@ -45,9 +45,15 @@ export default function SceneRootCanvas({ className }: SceneRootProps) {
           <Suspense fallback={null}>
             <AdaptiveDpr pixelated />
 
+            {/* Background starfield */}
             <Starfield count={isMobile ? 700 : 1700} radius={55} />
             <VolumetricFog />
+            
+            {/* Main hero particle field */}
             <ParticleField {...particleFieldPresets.hero} />
+            
+            {/* Additional decorative particle layers */}
+            {!isMobile && <ParticleField {...particleFieldPresets.navHover} />}
           </Suspense>
         </RenderPriorityProvider>
       </Canvas>
